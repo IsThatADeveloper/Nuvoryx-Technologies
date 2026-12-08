@@ -1,4 +1,4 @@
-# Northstar IT — Vercel-ready consultation website
+# Nuvoryx-Technologies — Vercel-ready consultation website
 
 ## Files
 - `index.html`: responsive website and form
