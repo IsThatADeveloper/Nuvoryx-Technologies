@@ -91,7 +91,7 @@
     "faq.items.5.summary": "Do you provide training and leadership support?",
     "faq.items.5.p": "Yes. We support QA team development, training, mentoring, test leadership, program coordination, quality governance, and TCoE establishment to help organizations build stronger internal capabilities.",
 
-    "contact.section_tag.1": "LET'S CONNECT",
+    "contact.section_tag.1": "Free Consultation",
     "contact.h2.1": "Let's strengthen your software quality and delivery.",
     "contact.p.1": "Whether you need QA strategy, test management, accessibility testing, enterprise technology consulting, or experienced QA leadership, let's discuss how we can support your organization's goals.",
     "contact.p.2": "Tell us about your project or consulting requirements.",
@@ -103,7 +103,7 @@
     "contact.contact_form_p.3": "",
     "contact.submit.1": "Send consultation request",
 
-    "proof.items.1": "18+ Years of QA/QE Experience",
+    "proof.items.1": "30+ Years of QA/QE Experience",
     "proof.items.2": "Enterprise Quality & Governance",
     "proof.items.3": "Agile, DevOps & AI in QA",
 
@@ -115,6 +115,6 @@
     "nav.items.2": "Our approach",
     "nav.items.3": "Who we support",
     "nav.items.4": "FAQs",
-    "nav.items.5": "Contact"
+    "nav.items.5": "Consultation"
   }
 }
