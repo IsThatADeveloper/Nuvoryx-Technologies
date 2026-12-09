@@ -1,6 +1,8 @@
 // Vercel serverless endpoint. Requires RESEND_API_KEY and RESEND_FROM_EMAIL in Vercel settings.
-const DESTINATION = 'eshaanshah24@gmail.com';
-const ALLOWED_SERVICES = new Set(['General IT support', 'Cybersecurity', 'Cloud & infrastructure', 'AI & automation', 'Not sure yet']);
+const DESTINATION = process.env.CONSULTATION_TO_EMAIL || 'nuvoryoxtechnologies@gmail.com';
+const PRIVACY_VERSION = '2026-12-09';
+const ALLOWED_FIELDS = new Set(['name', 'company', 'email', 'service', 'message', 'website', 'privacyConsent']);
+const ALLOWED_SERVICES = new Set(["Software testing & quality engineering", "IT consulting", "QA strategy & test governance", "Accessibility testing", "Training & QA leadership", "Cybersecurity", "Cloud & infrastructure", "AI & automation", "General IT support", "Not sure yet"]);
 
 export async function POST(request) {
   try {
@@ -9,9 +11,17 @@ export async function POST(request) {
     }
     const raw = await request.text();
     if (raw.length > 6000) return Response.json({ error: 'Request too large.' }, { status: 413 });
-    const input = JSON.parse(raw);
+    let input;
+    try { input = JSON.parse(raw); } catch { return Response.json({ error: 'Invalid submission.' }, { status: 400 }); }
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return Response.json({ error: 'Invalid submission.' }, { status: 400 });
     // Hidden field catches basic spam bots without emailing anything.
     if (input.website) return Response.json({ ok: true });
+    if (Object.keys(input).some(key => !ALLOWED_FIELDS.has(key)) || Object.values(input).some(value => typeof value !== 'string')) {
+      return Response.json({ error: 'Only the consultation form fields are accepted. File uploads are not supported.' }, { status: 400 });
+    }
+    if (input.privacyConsent !== 'yes') {
+      return Response.json({ error: 'Please acknowledge the Privacy Policy and consent to handling your consultation request.' }, { status: 400 });
+    }
     const name = String(input.name || '').trim().slice(0, 100);
     const company = String(input.company || '').trim().slice(0, 120);
     const email = String(input.email || '').trim().slice(0, 150);
@@ -33,12 +43,12 @@ export async function POST(request) {
         from,
         to: [DESTINATION],
         reply_to: email,
-        subject: `New IT & AI consultation — ${company.replace(/[\r\n]/g, ' ')}`,
-        text: `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nService: ${service}\n\nBusiness needs:\n${message || 'Not specified'}`
+        subject: `New Nuvoryox consultation — ${company.replace(/[\r\n]/g, ' ')}`,
+        text: `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nService: ${service}\n\nBusiness needs:\n${message || 'Not specified'}\n\nPrivacy consent: affirmative (policy version ${PRIVACY_VERSION})\nReceived: ${new Date().toISOString()}`
       })
     });
     if (!response.ok) {
-      console.error('Email provider rejected consultation:', response.status, (await response.text()).slice(0, 500));
+      console.error('Email provider rejected consultation:', response.status);
       return Response.json({ error: 'Could not deliver the request. Please try again later.' }, { status: 502 });
     }
     return Response.json({ ok: true });
